@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Ma boutique d'apps & services</title>
+  <meta name="description" content="Vente d'applications, idées, offres de service et prestations.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>Ma boutique d'apps & services</h1>
+    <p>Applications, idées numériques, offres de service — achetez ou demandez un devis.</p>
+  </header>
+
+  <main id="main">
+    <section id="products">
+      <!-- Produits chargés dynamiquement -->
+    </section>
+
+    <section id="contact">
+      <h2>Demander un devis / contact</h2>
+      <form action="https://formspree.io/f/XXXXX" method="POST">
+        <label>
+          Nom
+          <input name="name" required>
+        </label>
+        <label>
+          Email
+          <input name="email" type="email" required>
+        </label>
+        <label>
+          Message
+          <textarea name="message" rows="4" required></textarea>
+        </label>
+        <button type="submit">Envoyer</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Votre nom — <a href="privacy.html">Vie privée</a> | <a href="terms.html">CGV</a></p>
+  </footer>
+
+  <script>
+    // Chargement dynamique des produits depuis products.json
+    async function loadProducts() {
+      try {
+        const res = await fetch('products.json');
+        const products = await res.json();
+        const container = document.getElementById('products');
+        products.forEach(p => {
+          const el = document.createElement('article');
+          el.className = 'product';
+          el.innerHTML = `
+            <h3>${p.title} — ${p.price}</h3>
+            <p>${p.description}</p>
+            ${p.tags ? `<p class="tags">${p.tags.join(' • ')}</p>` : ''}
+            ${p.platform_url ? `<a class="buy" href="${p.platform_url}" target="_blank" rel="noopener">Acheter / En savoir +</a>` : ''}
+            ${p.contact ? `<button class="quote" data-id="${p.id}">Demander un devis</button>` : ''}
+          `;
+          container.appendChild(el);
+        });
+
+        // exemple simple: boutons "Demander un devis" scrollent vers le formulaire
+        document.querySelectorAll('.quote').forEach(btn => {
+          btn.addEventListener('click', () => {
+            document.getElementById('contact').scrollIntoView({behavior:'smooth'});
+          });
+        });
+      } catch (e) {
+        console.error('Impossible de charger products.json', e);
+      }
+    }
+    loadProducts();
+  </script>
+</body>
+</html>
