@@ -3,7 +3,7 @@
     "id": "cv-avatar",
     "title": "CV Avatar PDF",
     "price": "150 DA",
-    "description": "CV professionnel en PDF, prêt à envoyer. Format livré : PDF + retouche.",
+    "description": "CV professionnel en PDF, prêt à envoyer. Livraison rapide sur WhatsApp.",
     "platform_url": "https://fethallahshop.cc.cc",
     "tags": ["cv", "pdf"]
   },
@@ -11,34 +11,9 @@
     "id": "cv-multimedia",
     "title": "CV Multimédia avec vidéo courte",
     "price": "500 DA",
-    "description": "CV + vidéo courte de présentation. Format livré : PDF + vidéo.",
+    "description": "CV + vidéo courte de présentation pour TikTok / WhatsApp / Email.",
     "platform_url": "https://fethallahshop.cc.cc",
     "tags": ["cv", "vidéo", "multimédia"]
-  },
-  {
-    "id": "service-001",
-    "title": "Prestation sur mesure (dev / consulting)",
-    "price": "Sur devis",
-    "description": "Développement, audit ou conseil — contactez pour un devis.",
-    "contact": true,
-    "tags": ["service", "sur-devis"]
-  }
-][
-  {
-    "id": "app-001",
-    "title": "Application Exemple X",
-    "price": "19€",
-    "description": "Application desktop/mobile prête à l'emploi. Format livré: zip + licence.",
-    "platform_url": "https://gumroad.com/l/VOTRE_PRODUIT",
-    "tags": ["app", "téléchargeable"]
-  },
-  {
-    "id": "idea-001",
-    "title": "Pack d'idées / concepts",
-    "price": "9€",
-    "description": "10 idées détaillées pour produits numériques avec business model.",
-    "platform_url": "https://payhip.com/boutique/votre-produit",
-    "tags": ["idée", "numérique"]
   },
   {
     "id": "service-001",
